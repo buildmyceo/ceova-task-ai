@@ -1,0 +1,535 @@
+0 verbose cli /Users/chintukumar/.nvm/versions/node/v24.14.1/bin/node /opt/homebrew/bin/npm
+1 info using npm@10.8.2
+2 info using node@v24.14.1
+3 silly config load:file:/opt/homebrew/Cellar/node@20/20.20.2/lib/node_modules/npm/npmrc
+4 silly config load:file:/Users/chintukumar/task-ai-backend/frontend/.npmrc
+5 silly config load:file:/Users/chintukumar/.npmrc
+6 silly config load:file:/opt/homebrew/etc/npmrc
+7 verbose title npm install @supabase/supabase-js
+8 verbose argv "install" "@supabase/supabase-js" "--cache" "./.npm-cache"
+9 verbose logfile logs-max:10 dir:/Users/chintukumar/task-ai-backend/frontend/.npm-cache/_logs/2026-04-10T12_00_03_901Z-
+10 verbose logfile /Users/chintukumar/task-ai-backend/frontend/.npm-cache/_logs/2026-04-10T12_00_03_901Z-debug-0.log
+11 silly packumentCache heap:2348810240 maxSize:587202560 maxEntrySize:293601280
+12 silly logfile done cleaning log files
+13 silly idealTree buildDeps
+14 silly fetch manifest @supabase/supabase-js@*
+15 silly packumentCache full:https://registry.npmjs.org/@supabase%2fsupabase-js cache-miss
+16 verbose shrinkwrap failed to load node_modules/.package-lock.json out of date, updated: node_modules
+17 http fetch GET 200 https://registry.npmjs.org/@supabase%2fsupabase-js 295ms (cache miss)
+18 silly packumentCache full:https://registry.npmjs.org/@supabase%2fsupabase-js set size:undefined disposed:false
+19 silly placeDep ROOT @supabase/supabase-js@2.103.0 OK for: task-ai-frontend@0.0.0 want: *
+20 silly fetch manifest @supabase/auth-js@2.103.0
+21 silly packumentCache full:https://registry.npmjs.org/@supabase%2fauth-js cache-miss
+22 silly fetch manifest @supabase/storage-js@2.103.0
+23 silly packumentCache full:https://registry.npmjs.org/@supabase%2fstorage-js cache-miss
+24 silly fetch manifest @supabase/realtime-js@2.103.0
+25 silly packumentCache full:https://registry.npmjs.org/@supabase%2frealtime-js cache-miss
+26 silly fetch manifest @supabase/functions-js@2.103.0
+27 silly packumentCache full:https://registry.npmjs.org/@supabase%2ffunctions-js cache-miss
+28 silly fetch manifest @supabase/postgrest-js@2.103.0
+29 silly packumentCache full:https://registry.npmjs.org/@supabase%2fpostgrest-js cache-miss
+30 http fetch GET 200 https://registry.npmjs.org/@supabase%2ffunctions-js 508ms (cache miss)
+31 silly packumentCache full:https://registry.npmjs.org/@supabase%2ffunctions-js set size:undefined disposed:false
+32 http fetch GET 200 https://registry.npmjs.org/@supabase%2fpostgrest-js 520ms (cache miss)
+33 silly packumentCache full:https://registry.npmjs.org/@supabase%2fpostgrest-js set size:undefined disposed:false
+34 http fetch GET 200 https://registry.npmjs.org/@supabase%2fstorage-js 539ms (cache miss)
+35 silly packumentCache full:https://registry.npmjs.org/@supabase%2fstorage-js set size:undefined disposed:false
+36 http fetch GET 200 https://registry.npmjs.org/@supabase%2fauth-js 662ms (cache miss)
+37 silly packumentCache full:https://registry.npmjs.org/@supabase%2fauth-js set size:undefined disposed:false
+38 http fetch GET 200 https://registry.npmjs.org/@supabase%2frealtime-js 1178ms (cache miss)
+39 silly packumentCache full:https://registry.npmjs.org/@supabase%2frealtime-js set size:undefined disposed:false
+40 silly placeDep ROOT @supabase/auth-js@2.103.0 OK for: @supabase/supabase-js@2.103.0 want: 2.103.0
+41 silly placeDep ROOT @supabase/functions-js@2.103.0 OK for: @supabase/supabase-js@2.103.0 want: 2.103.0
+42 silly placeDep ROOT @supabase/postgrest-js@2.103.0 OK for: @supabase/supabase-js@2.103.0 want: 2.103.0
+43 silly placeDep ROOT @supabase/realtime-js@2.103.0 OK for: @supabase/supabase-js@2.103.0 want: 2.103.0
+44 silly placeDep ROOT @supabase/storage-js@2.103.0 OK for: @supabase/supabase-js@2.103.0 want: 2.103.0
+45 silly fetch manifest tslib@2.8.1
+46 silly packumentCache full:https://registry.npmjs.org/tslib cache-miss
+47 silly fetch manifest tslib@2.8.1
+48 silly packumentCache full:https://registry.npmjs.org/tslib cache-miss
+49 silly fetch manifest tslib@2.8.1
+50 silly packumentCache full:https://registry.npmjs.org/tslib cache-miss
+51 silly fetch manifest ws@^8.18.2
+52 silly packumentCache full:https://registry.npmjs.org/ws cache-miss
+53 silly fetch manifest tslib@2.8.1
+54 silly packumentCache full:https://registry.npmjs.org/tslib cache-miss
+55 silly fetch manifest @types/ws@^8.18.1
+56 silly packumentCache full:https://registry.npmjs.org/@types%2fws cache-miss
+57 silly fetch manifest @supabase/phoenix@^0.4.0
+58 silly packumentCache full:https://registry.npmjs.org/@supabase%2fphoenix cache-miss
+59 http fetch GET 200 https://registry.npmjs.org/tslib 62ms (cache miss)
+60 silly packumentCache full:https://registry.npmjs.org/tslib set size:undefined disposed:false
+61 silly fetch manifest iceberg-js@^0.8.1
+62 silly packumentCache full:https://registry.npmjs.org/iceberg-js cache-miss
+63 http fetch GET 200 https://registry.npmjs.org/tslib 64ms (cache miss)
+64 silly packumentCache full:https://registry.npmjs.org/tslib set size:undefined disposed:false
+65 http fetch GET 200 https://registry.npmjs.org/tslib 67ms (cache miss)
+66 silly packumentCache full:https://registry.npmjs.org/tslib set size:undefined disposed:false
+67 http fetch GET 200 https://registry.npmjs.org/@types%2fws 77ms (cache miss)
+68 silly packumentCache full:https://registry.npmjs.org/@types%2fws set size:undefined disposed:false
+69 http fetch GET 200 https://registry.npmjs.org/tslib 105ms (cache miss)
+70 silly packumentCache full:https://registry.npmjs.org/tslib set size:undefined disposed:false
+71 http fetch GET 200 https://registry.npmjs.org/iceberg-js 60ms (cache miss)
+72 silly packumentCache full:https://registry.npmjs.org/iceberg-js set size:undefined disposed:false
+73 http fetch GET 200 https://registry.npmjs.org/ws 297ms (cache miss)
+74 silly packumentCache full:https://registry.npmjs.org/ws set size:undefined disposed:false
+75 http fetch GET 200 https://registry.npmjs.org/@supabase%2fphoenix 858ms (cache miss)
+76 silly packumentCache full:https://registry.npmjs.org/@supabase%2fphoenix set size:undefined disposed:false
+77 silly placeDep ROOT tslib@2.8.1 OK for: @supabase/auth-js@2.103.0 want: 2.8.1
+78 silly fetch manifest bufferutil@^4.0.1
+79 silly packumentCache full:https://registry.npmjs.org/bufferutil cache-miss
+80 http fetch GET 200 https://registry.npmjs.org/bufferutil 80ms (cache miss)
+81 silly packumentCache full:https://registry.npmjs.org/bufferutil set size:undefined disposed:false
+82 silly fetch manifest utf-8-validate@>=5.0.2
+83 silly packumentCache full:https://registry.npmjs.org/utf-8-validate cache-miss
+84 http fetch GET 200 https://registry.npmjs.org/utf-8-validate 71ms (cache miss)
+85 silly packumentCache full:https://registry.npmjs.org/utf-8-validate set size:undefined disposed:false
+86 silly placeDep ROOT @supabase/phoenix@0.4.0 OK for: @supabase/realtime-js@2.103.0 want: ^0.4.0
+87 silly placeDep ROOT @types/ws@8.18.1 OK for: @supabase/realtime-js@2.103.0 want: ^8.18.1
+88 silly placeDep ROOT ws@8.20.0 OK for: @supabase/realtime-js@2.103.0 want: ^8.18.2
+89 silly fetch manifest @types/node@*
+90 silly packumentCache full:https://registry.npmjs.org/@types%2fnode cache-miss
+91 http fetch GET 200 https://registry.npmjs.org/@types%2fnode 135ms (cache revalidated)
+92 silly packumentCache full:https://registry.npmjs.org/@types%2fnode set size:10972342 disposed:false
+93 silly placeDep ROOT iceberg-js@0.8.1 OK for: @supabase/storage-js@2.103.0 want: ^0.8.1
+94 silly placeDep ROOT @types/node@25.6.0 OK for: @types/ws@8.18.1 want: *
+95 silly fetch manifest undici-types@~7.19.0
+96 silly packumentCache full:https://registry.npmjs.org/undici-types cache-miss
+97 http fetch GET 200 https://registry.npmjs.org/undici-types 86ms (cache miss)
+98 silly packumentCache full:https://registry.npmjs.org/undici-types set size:undefined disposed:false
+99 silly placeDep ROOT undici-types@7.19.2 OK for: @types/node@25.6.0 want: ~7.19.0
+100 silly reify moves {}
+101 silly audit bulk request {
+101 silly audit   '@babel/code-frame': [ '7.29.0' ],
+101 silly audit   '@babel/compat-data': [ '7.29.0' ],
+101 silly audit   '@babel/core': [ '7.29.0' ],
+101 silly audit   '@babel/generator': [ '7.29.1' ],
+101 silly audit   '@babel/helper-compilation-targets': [ '7.28.6' ],
+101 silly audit   '@babel/helper-globals': [ '7.28.0' ],
+101 silly audit   '@babel/helper-module-imports': [ '7.28.6' ],
+101 silly audit   '@babel/helper-module-transforms': [ '7.28.6' ],
+101 silly audit   '@babel/helper-plugin-utils': [ '7.28.6' ],
+101 silly audit   '@babel/helper-string-parser': [ '7.27.1' ],
+101 silly audit   '@babel/helper-validator-identifier': [ '7.28.5' ],
+101 silly audit   '@babel/helper-validator-option': [ '7.27.1' ],
+101 silly audit   '@babel/helpers': [ '7.29.2' ],
+101 silly audit   '@babel/parser': [ '7.29.2' ],
+101 silly audit   '@babel/plugin-transform-react-jsx-self': [ '7.27.1' ],
+101 silly audit   '@babel/plugin-transform-react-jsx-source': [ '7.27.1' ],
+101 silly audit   '@babel/template': [ '7.28.6' ],
+101 silly audit   '@babel/traverse': [ '7.29.0' ],
+101 silly audit   '@babel/types': [ '7.29.0' ],
+101 silly audit   '@esbuild/aix-ppc64': [ '0.21.5' ],
+101 silly audit   '@esbuild/android-arm': [ '0.21.5' ],
+101 silly audit   '@esbuild/android-arm64': [ '0.21.5' ],
+101 silly audit   '@esbuild/android-x64': [ '0.21.5' ],
+101 silly audit   '@esbuild/darwin-arm64': [ '0.21.5' ],
+101 silly audit   '@esbuild/darwin-x64': [ '0.21.5' ],
+101 silly audit   '@esbuild/freebsd-arm64': [ '0.21.5' ],
+101 silly audit   '@esbuild/freebsd-x64': [ '0.21.5' ],
+101 silly audit   '@esbuild/linux-arm': [ '0.21.5' ],
+101 silly audit   '@esbuild/linux-arm64': [ '0.21.5' ],
+101 silly audit   '@esbuild/linux-ia32': [ '0.21.5' ],
+101 silly audit   '@esbuild/linux-loong64': [ '0.21.5' ],
+101 silly audit   '@esbuild/linux-mips64el': [ '0.21.5' ],
+101 silly audit   '@esbuild/linux-ppc64': [ '0.21.5' ],
+101 silly audit   '@esbuild/linux-riscv64': [ '0.21.5' ],
+101 silly audit   '@esbuild/linux-s390x': [ '0.21.5' ],
+101 silly audit   '@esbuild/linux-x64': [ '0.21.5' ],
+101 silly audit   '@esbuild/netbsd-x64': [ '0.21.5' ],
+101 silly audit   '@esbuild/openbsd-x64': [ '0.21.5' ],
+101 silly audit   '@esbuild/sunos-x64': [ '0.21.5' ],
+101 silly audit   '@esbuild/win32-arm64': [ '0.21.5' ],
+101 silly audit   '@esbuild/win32-ia32': [ '0.21.5' ],
+101 silly audit   '@esbuild/win32-x64': [ '0.21.5' ],
+101 silly audit   '@jridgewell/gen-mapping': [ '0.3.13' ],
+101 silly audit   '@jridgewell/remapping': [ '2.3.5' ],
+101 silly audit   '@jridgewell/resolve-uri': [ '3.1.2' ],
+101 silly audit   '@jridgewell/sourcemap-codec': [ '1.5.5' ],
+101 silly audit   '@jridgewell/trace-mapping': [ '0.3.31' ],
+101 silly audit   '@rolldown/pluginutils': [ '1.0.0-beta.27' ],
+101 silly audit   '@rollup/rollup-android-arm-eabi': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-android-arm64': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-darwin-arm64': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-darwin-x64': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-freebsd-arm64': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-freebsd-x64': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-linux-arm-gnueabihf': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-linux-arm-musleabihf': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-linux-arm64-gnu': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-linux-arm64-musl': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-linux-loong64-gnu': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-linux-loong64-musl': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-linux-ppc64-gnu': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-linux-ppc64-musl': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-linux-riscv64-gnu': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-linux-riscv64-musl': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-linux-s390x-gnu': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-linux-x64-gnu': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-linux-x64-musl': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-openbsd-x64': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-openharmony-arm64': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-win32-arm64-msvc': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-win32-ia32-msvc': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-win32-x64-gnu': [ '4.60.1' ],
+101 silly audit   '@rollup/rollup-win32-x64-msvc': [ '4.60.1' ],
+101 silly audit   '@types/babel__core': [ '7.20.5' ],
+101 silly audit   '@types/babel__generator': [ '7.27.0' ],
+101 silly audit   '@types/babel__template': [ '7.4.4' ],
+101 silly audit   '@types/babel__traverse': [ '7.28.0' ],
+101 silly audit   '@types/estree': [ '1.0.8' ],
+101 silly audit   '@vitejs/plugin-react': [ '4.7.0' ],
+101 silly audit   'baseline-browser-mapping': [ '2.10.17' ],
+101 silly audit   browserslist: [ '4.28.2' ],
+101 silly audit   'caniuse-lite': [ '1.0.30001787' ],
+101 silly audit   'convert-source-map': [ '2.0.0' ],
+101 silly audit   debug: [ '4.4.3' ],
+101 silly audit   'electron-to-chromium': [ '1.5.334' ],
+101 silly audit   esbuild: [ '0.21.5' ],
+101 silly audit   escalade: [ '3.2.0' ],
+101 silly audit   fsevents: [ '2.3.3' ],
+101 silly audit   gensync: [ '1.0.0-beta.2' ],
+101 silly audit   'js-tokens': [ '4.0.0' ],
+101 silly audit   jsesc: [ '3.1.0' ],
+101 silly audit   json5: [ '2.2.3' ],
+101 silly audit   'loose-envify': [ '1.4.0' ],
+101 silly audit   'lru-cache': [ '5.1.1' ],
+101 silly audit   ms: [ '2.1.3' ],
+101 silly audit   nanoid: [ '3.3.11' ],
+101 silly audit   'node-releases': [ '2.0.37' ],
+101 silly audit   picocolors: [ '1.1.1' ],
+101 silly audit   postcss: [ '8.5.9' ],
+101 silly audit   react: [ '18.3.1' ],
+101 silly audit   'react-dom': [ '18.3.1' ],
+101 silly audit   'react-refresh': [ '0.17.0' ],
+101 silly audit   rollup: [ '4.60.1' ],
+101 silly audit   scheduler: [ '0.23.2' ],
+101 silly audit   semver: [ '6.3.1' ],
+101 silly audit   'source-map-js': [ '1.2.1' ],
+101 silly audit   'update-browserslist-db': [ '1.2.3' ],
+101 silly audit   vite: [ '5.4.21' ],
+101 silly audit   yallist: [ '3.1.1' ],
+101 silly audit   '@supabase/supabase-js': [ '2.103.0' ],
+101 silly audit   '@supabase/auth-js': [ '2.103.0' ],
+101 silly audit   '@supabase/functions-js': [ '2.103.0' ],
+101 silly audit   '@supabase/postgrest-js': [ '2.103.0' ],
+101 silly audit   '@supabase/realtime-js': [ '2.103.0' ],
+101 silly audit   '@supabase/storage-js': [ '2.103.0' ],
+101 silly audit   tslib: [ '2.8.1' ],
+101 silly audit   '@supabase/phoenix': [ '0.4.0' ],
+101 silly audit   '@types/ws': [ '8.18.1' ],
+101 silly audit   ws: [ '8.20.0' ],
+101 silly audit   'iceberg-js': [ '0.8.1' ],
+101 silly audit   '@types/node': [ '25.6.0' ],
+101 silly audit   'undici-types': [ '7.19.2' ]
+101 silly audit }
+102 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-win32-x64-msvc
+103 silly reify mark deleted [
+103 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-win32-x64-msvc'
+103 silly reify ]
+104 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-win32-x64-gnu
+105 silly reify mark deleted [
+105 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-win32-x64-gnu'
+105 silly reify ]
+106 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-win32-ia32-msvc
+107 silly reify mark deleted [
+107 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-win32-ia32-msvc'
+107 silly reify ]
+108 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-win32-arm64-msvc
+109 silly reify mark deleted [
+109 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-win32-arm64-msvc'
+109 silly reify ]
+110 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-openharmony-arm64
+111 silly reify mark deleted [
+111 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-openharmony-arm64'
+111 silly reify ]
+112 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-openbsd-x64
+113 silly reify mark deleted [
+113 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-openbsd-x64'
+113 silly reify ]
+114 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-x64-musl
+115 silly reify mark deleted [
+115 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-x64-musl'
+115 silly reify ]
+116 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-x64-gnu
+117 silly reify mark deleted [
+117 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-x64-gnu'
+117 silly reify ]
+118 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-s390x-gnu
+119 silly reify mark deleted [
+119 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-s390x-gnu'
+119 silly reify ]
+120 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-riscv64-musl
+121 silly reify mark deleted [
+121 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-riscv64-musl'
+121 silly reify ]
+122 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-riscv64-gnu
+123 silly reify mark deleted [
+123 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-riscv64-gnu'
+123 silly reify ]
+124 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-ppc64-musl
+125 silly reify mark deleted [
+125 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-ppc64-musl'
+125 silly reify ]
+126 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-ppc64-gnu
+127 silly reify mark deleted [
+127 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-ppc64-gnu'
+127 silly reify ]
+128 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-loong64-musl
+129 silly reify mark deleted [
+129 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-loong64-musl'
+129 silly reify ]
+130 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-loong64-gnu
+131 silly reify mark deleted [
+131 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-loong64-gnu'
+131 silly reify ]
+132 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-arm64-musl
+133 silly reify mark deleted [
+133 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-arm64-musl'
+133 silly reify ]
+134 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-arm64-gnu
+135 silly reify mark deleted [
+135 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-arm64-gnu'
+135 silly reify ]
+136 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-arm-musleabihf
+137 silly reify mark deleted [
+137 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-arm-musleabihf'
+137 silly reify ]
+138 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-arm-gnueabihf
+139 silly reify mark deleted [
+139 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-linux-arm-gnueabihf'
+139 silly reify ]
+140 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-freebsd-x64
+141 silly reify mark deleted [
+141 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-freebsd-x64'
+141 silly reify ]
+142 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-freebsd-arm64
+143 silly reify mark deleted [
+143 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-freebsd-arm64'
+143 silly reify ]
+144 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-darwin-x64
+145 silly reify mark deleted [
+145 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-darwin-x64'
+145 silly reify ]
+146 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-android-arm64
+147 silly reify mark deleted [
+147 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-android-arm64'
+147 silly reify ]
+148 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-android-arm-eabi
+149 silly reify mark deleted [
+149 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@rollup/rollup-android-arm-eabi'
+149 silly reify ]
+150 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/win32-x64
+151 silly reify mark deleted [
+151 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/win32-x64'
+151 silly reify ]
+152 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/win32-ia32
+153 silly reify mark deleted [
+153 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/win32-ia32'
+153 silly reify ]
+154 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/win32-arm64
+155 silly reify mark deleted [
+155 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/win32-arm64'
+155 silly reify ]
+156 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/sunos-x64
+157 silly reify mark deleted [
+157 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/sunos-x64'
+157 silly reify ]
+158 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/openbsd-x64
+159 silly reify mark deleted [
+159 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/openbsd-x64'
+159 silly reify ]
+160 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/netbsd-x64
+161 silly reify mark deleted [
+161 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/netbsd-x64'
+161 silly reify ]
+162 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-x64
+163 silly reify mark deleted [
+163 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-x64'
+163 silly reify ]
+164 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-s390x
+165 silly reify mark deleted [
+165 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-s390x'
+165 silly reify ]
+166 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-riscv64
+167 silly reify mark deleted [
+167 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-riscv64'
+167 silly reify ]
+168 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-ppc64
+169 silly reify mark deleted [
+169 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-ppc64'
+169 silly reify ]
+170 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-mips64el
+171 silly reify mark deleted [
+171 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-mips64el'
+171 silly reify ]
+172 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-loong64
+173 silly reify mark deleted [
+173 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-loong64'
+173 silly reify ]
+174 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-ia32
+175 silly reify mark deleted [
+175 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-ia32'
+175 silly reify ]
+176 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-arm64
+177 silly reify mark deleted [
+177 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-arm64'
+177 silly reify ]
+178 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-arm
+179 silly reify mark deleted [
+179 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/linux-arm'
+179 silly reify ]
+180 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/freebsd-x64
+181 silly reify mark deleted [
+181 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/freebsd-x64'
+181 silly reify ]
+182 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/freebsd-arm64
+183 silly reify mark deleted [
+183 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/freebsd-arm64'
+183 silly reify ]
+184 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/darwin-x64
+185 silly reify mark deleted [
+185 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/darwin-x64'
+185 silly reify ]
+186 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/android-x64
+187 silly reify mark deleted [
+187 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/android-x64'
+187 silly reify ]
+188 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/android-arm64
+189 silly reify mark deleted [
+189 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/android-arm64'
+189 silly reify ]
+190 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/android-arm
+191 silly reify mark deleted [
+191 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/android-arm'
+191 silly reify ]
+192 verbose reify failed optional dependency /Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/aix-ppc64
+193 silly reify mark deleted [
+193 silly reify   '/Users/chintukumar/task-ai-backend/frontend/node_modules/@esbuild/aix-ppc64'
+193 silly reify ]
+194 silly tarball no local data for @types/node@https://registry.npmjs.org/@types/node/-/node-25.6.0.tgz. Extracting by manifest.
+195 silly tarball no local data for iceberg-js@https://registry.npmjs.org/iceberg-js/-/iceberg-js-0.8.1.tgz. Extracting by manifest.
+196 silly tarball no local data for @types/ws@https://registry.npmjs.org/@types/ws/-/ws-8.18.1.tgz. Extracting by manifest.
+197 silly tarball no local data for undici-types@https://registry.npmjs.org/undici-types/-/undici-types-7.19.2.tgz. Extracting by manifest.
+198 silly tarball no local data for ws@https://registry.npmjs.org/ws/-/ws-8.20.0.tgz. Extracting by manifest.
+199 silly tarball no local data for @supabase/phoenix@https://registry.npmjs.org/@supabase/phoenix/-/phoenix-0.4.0.tgz. Extracting by manifest.
+200 silly tarball no local data for tslib@https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz. Extracting by manifest.
+201 silly tarball no local data for @supabase/realtime-js@https://registry.npmjs.org/@supabase/realtime-js/-/realtime-js-2.103.0.tgz. Extracting by manifest.
+202 silly tarball no local data for @supabase/storage-js@https://registry.npmjs.org/@supabase/storage-js/-/storage-js-2.103.0.tgz. Extracting by manifest.
+203 silly tarball no local data for @supabase/postgrest-js@https://registry.npmjs.org/@supabase/postgrest-js/-/postgrest-js-2.103.0.tgz. Extracting by manifest.
+204 silly tarball no local data for @supabase/functions-js@https://registry.npmjs.org/@supabase/functions-js/-/functions-js-2.103.0.tgz. Extracting by manifest.
+205 silly tarball no local data for @supabase/auth-js@https://registry.npmjs.org/@supabase/auth-js/-/auth-js-2.103.0.tgz. Extracting by manifest.
+206 silly tarball no local data for @supabase/supabase-js@https://registry.npmjs.org/@supabase/supabase-js/-/supabase-js-2.103.0.tgz. Extracting by manifest.
+207 http fetch GET 200 https://registry.npmjs.org/ws/-/ws-8.20.0.tgz 133ms (cache miss)
+208 http fetch GET 200 https://registry.npmjs.org/@types/ws/-/ws-8.18.1.tgz 236ms (cache miss)
+209 http fetch GET 200 https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz 355ms (cache miss)
+210 http fetch GET 200 https://registry.npmjs.org/@types/node/-/node-25.6.0.tgz 398ms (cache miss)
+211 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 528ms
+212 silly audit report {
+212 silly audit report   esbuild: [
+212 silly audit report     {
+212 silly audit report       id: 1102341,
+212 silly audit report       url: 'https://github.com/advisories/GHSA-67mh-4wv8-2f99',
+212 silly audit report       title: 'esbuild enables any website to send any requests to the development server and read the response',
+212 silly audit report       severity: 'moderate',
+212 silly audit report       vulnerable_versions: '<=0.24.2',
+212 silly audit report       cwe: [Array],
+212 silly audit report       cvss: [Object]
+212 silly audit report     }
+212 silly audit report   ],
+212 silly audit report   vite: [
+212 silly audit report     {
+212 silly audit report       id: 1116229,
+212 silly audit report       url: 'https://github.com/advisories/GHSA-4w7w-66w2-5vf9',
+212 silly audit report       title: 'Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling',
+212 silly audit report       severity: 'moderate',
+212 silly audit report       vulnerable_versions: '<=6.4.1',
+212 silly audit report       cwe: [Array],
+212 silly audit report       cvss: [Object]
+212 silly audit report     }
+212 silly audit report   ]
+212 silly audit report }
+213 silly packumentCache corgi:https://registry.npmjs.org/esbuild cache-miss
+214 silly packumentCache corgi:https://registry.npmjs.org/vite cache-miss
+215 http fetch GET 200 https://registry.npmjs.org/@supabase/storage-js/-/storage-js-2.103.0.tgz 530ms (cache miss)
+216 http fetch GET 200 https://registry.npmjs.org/@supabase/supabase-js/-/supabase-js-2.103.0.tgz 534ms (cache miss)
+217 http fetch GET 200 https://registry.npmjs.org/@supabase/phoenix/-/phoenix-0.4.0.tgz 567ms (cache miss)
+218 http fetch GET 200 https://registry.npmjs.org/esbuild 76ms (cache revalidated)
+219 silly packumentCache corgi:https://registry.npmjs.org/esbuild set size:885757 disposed:false
+220 http fetch GET 200 https://registry.npmjs.org/vite 82ms (cache revalidated)
+221 silly packumentCache corgi:https://registry.npmjs.org/vite set size:2229030 disposed:false
+222 silly packumentCache corgi:https://registry.npmjs.org/@vitejs%2fplugin-react cache-miss
+223 http fetch GET 200 https://registry.npmjs.org/undici-types/-/undici-types-7.19.2.tgz 636ms (cache miss)
+224 http fetch GET 200 https://registry.npmjs.org/iceberg-js/-/iceberg-js-0.8.1.tgz 670ms (cache miss)
+225 http fetch GET 200 https://registry.npmjs.org/@supabase/postgrest-js/-/postgrest-js-2.103.0.tgz 703ms (cache miss)
+226 http fetch GET 200 https://registry.npmjs.org/@vitejs%2fplugin-react 109ms (cache revalidated)
+227 silly packumentCache corgi:https://registry.npmjs.org/@vitejs%2fplugin-react set size:112470 disposed:false
+228 http fetch GET 200 https://registry.npmjs.org/@supabase/auth-js/-/auth-js-2.103.0.tgz 778ms (cache miss)
+229 http fetch GET 200 https://registry.npmjs.org/@supabase/functions-js/-/functions-js-2.103.0.tgz 808ms (cache miss)
+230 http fetch GET 200 https://registry.npmjs.org/@supabase/realtime-js/-/realtime-js-2.103.0.tgz 1208ms (cache miss)
+231 silly ADD node_modules/undici-types
+232 silly ADD node_modules/@types/node
+233 silly ADD node_modules/iceberg-js
+234 silly ADD node_modules/ws
+235 silly ADD node_modules/@types/ws
+236 silly ADD node_modules/@supabase/phoenix
+237 silly ADD node_modules/tslib
+238 silly ADD node_modules/@supabase/storage-js
+239 silly ADD node_modules/@supabase/realtime-js
+240 silly ADD node_modules/@supabase/postgrest-js
+241 silly ADD node_modules/@supabase/functions-js
+242 silly ADD node_modules/@supabase/auth-js
+243 silly ADD node_modules/@supabase/supabase-js
+244 silly ADD node_modules/fsevents
+245 silly ADD
+246 silly ADD
+247 silly ADD
+248 silly ADD
+249 silly ADD
+250 silly ADD
+251 silly ADD
+252 silly ADD
+253 silly ADD
+254 silly ADD
+255 silly ADD
+256 silly ADD
+257 silly ADD
+258 silly ADD
+259 silly ADD
+260 silly ADD
+261 silly ADD
+262 silly ADD
+263 silly ADD
+264 silly ADD
+265 silly ADD
+266 silly ADD
+267 silly ADD
+268 silly ADD
+269 silly ADD
+270 silly ADD
+271 silly ADD
+272 silly ADD
+273 silly ADD
+274 silly ADD
+275 silly ADD
+276 silly ADD
+277 silly ADD
+278 silly ADD
+279 silly ADD
+280 silly ADD
+281 silly ADD
+282 silly ADD
+283 silly ADD
+284 silly ADD
+285 silly ADD
+286 silly ADD
+287 silly ADD
+288 silly ADD
+289 silly ADD
+290 silly ADD
+291 verbose cwd /Users/chintukumar/task-ai-backend/frontend
+292 verbose os Darwin 25.3.0
+293 verbose node v24.14.1
+294 verbose npm  v10.8.2
+295 verbose exit 0
+296 info ok
