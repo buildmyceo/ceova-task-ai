@@ -233,15 +233,25 @@ function App() {
   }
 
   if (loading) {
-    return <div className="loader-container">Loading AI Assistant...</div>
+    return (
+      <div className="loader-container">
+        <div className="loader-spinner"></div>
+        <span>Initializing Ceova...</span>
+      </div>
+    )
   }
 
   if (!userEmail) {
     return (
       <div className="auth-container">
-        <h1>Task AI</h1>
-        <p>Your conversational productivity engine. Managed tasks and memories in one place.</p>
-        <button onClick={login} className="btn-login">Sign in with Google</button>
+        <div className="auth-card">
+          <h1>Ceova Task AI</h1>
+          <p>Your premium conversational productivity engine. Manage tasks, sessions, and memory in one unified interface.</p>
+          <button onClick={login} className="btn-login">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Sign in with Google
+          </button>
+        </div>
       </div>
     )
   }
@@ -253,21 +263,15 @@ function App() {
   return (
     <div className="app-wrapper">
       
-      {/* Sidebar Overlay (Mobile Only) */}
       <div 
         className={`sidebar-overlay ${isSidebarOpen ? 'visible' : ''}`} 
         onClick={() => setIsSidebarOpen(false)}
       ></div>
 
-      {/* Sidebar */}
       <aside className={`sidebar ${isSidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
           <button className="btn-new-chat" onClick={handleNewChat}>
-            <span style={{ fontSize: '1.2rem' }}>+</span> New Chat
-          </button>
-          {/* Close button for mobile sidebar */}
-          <button className="menu-toggle" onClick={() => setIsSidebarOpen(false)} style={{ display: 'none' }}>
-             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <span>+</span> New Chat
           </button>
         </div>
 
@@ -275,7 +279,7 @@ function App() {
           <div style={{ marginBottom: '24px' }}>
              <p className="section-title">Conversations</p>
              {chats.length === 0 ? (
-               <p style={{ color: '#565869', fontSize: '0.9rem' }}>No threads yet.</p>
+               <p style={{ color: '#565869', fontSize: '0.9rem', padding: '0 8px' }}>No threads yet.</p>
              ) : (
                chats.map(chat => (
                  <div 
@@ -299,6 +303,14 @@ function App() {
               <span>Active</span>
               <span className="task-filter-count">{pendingTasks.length}</span>
             </div>
+            <div 
+              onClick={() => setSelectedCategory('done')}
+              className={`task-filter ${selectedCategory === 'done' ? 'active' : ''}`}
+              style={{ marginTop: '4px' }}
+            >
+              <span>Done</span>
+              <span className="task-filter-count">{doneTasks.length}</span>
+            </div>
           </div>
 
           <div className="task-list">
@@ -319,8 +331,8 @@ function App() {
         <div className="sidebar-footer">
           <div className="status-indicator">
             <div className={`dot ${telegramId ? 'active' : 'inactive'}`}></div>
-            Telegram {telegramId ? 'Sync Active' : 'Offline'}
-            {!telegramId && <span className="status-link" onClick={generateCode}>Link</span>}
+            <span>Telegram {telegramId ? 'Sync Active' : 'Offline'}</span>
+            {!telegramId && <span className="status-link" onClick={generateCode}>Link Bot</span>}
           </div>
           <div className="user-profile">
              <div className="user-email">{userEmail}</div>
@@ -329,27 +341,24 @@ function App() {
         </div>
       </aside>
 
-      {/* Chat Section */}
       <main className="chat-section">
         
-        {/* Mobile Header */}
         <header className="mobile-header">
            <button className="menu-toggle" onClick={() => setIsSidebarOpen(true)}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
            </button>
-           <h2 className="mobile-title">Task AI</h2>
+           <h2 className="mobile-title">Ceova</h2>
            <button className="menu-toggle" onClick={handleNewChat}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
            </button>
         </header>
 
-        {/* Messages List */}
         <div className="messages-area">
           <div className="chat-container">
             {chatHistory.length === 0 && !isThinking && (
               <div className="empty-state">
-                <h1>Hello, User</h1>
-                <p>Welcome to your completely stable dashboard.</p>
+                <h1>Hello</h1>
+                <p>Welcome to your conversational dashboard.</p>
               </div>
             )}
             {chatHistory.map((msg, i) => (
@@ -361,20 +370,19 @@ function App() {
             ))}
             {isThinking && (
               <div className="thinking-indicator">
-                <div className="thinking-text">Thinking...</div>
+                <div className="thinking-text">Ceova is processing...</div>
               </div>
             )}
             <div ref={chatEndRef}></div>
           </div>
         </div>
 
-        {/* Input Area */}
         <div className="input-section">
           <div className="input-container">
-            <form onSubmit={handleSendChat} style={{ position: 'relative' }}>
+            <form onSubmit={handleSendChat} className="chat-form">
               <input 
                 type="text" 
-                placeholder="Message Task AI..." 
+                placeholder="Message Ceova..." 
                 className="chat-input"
                 value={chatInput} 
                 onChange={(e) => setChatInput(e.target.value)} 
@@ -384,14 +392,14 @@ function App() {
                 className="btn-send"
                 disabled={!chatInput || isThinking}
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={isThinking ? '#8e8ea0' : '#000'} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="12" y1="19" x2="12" y2="5"></line>
                   <polyline points="5 12 12 5 19 12"></polyline>
                 </svg>
               </button>
             </form>
-            <p className="input-disclaimer">Task AI memory and context isolation active.</p>
           </div>
+          <p className="input-disclaimer">Premium intelligence powered by Ceova Engine.</p>
         </div>
 
       </main>
