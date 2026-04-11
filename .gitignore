@@ -1,2 +1,20 @@
-node_modules/\n.env\n.DS_Store\ndist/
+# Dependencies
+node_modules/
+
+# Environment variables
 .env
+.env.bak
+env.backup
+
+# Build output
+dist/
+
+# OS files
+.DS_Store
+
+# Vercel
+.vercel
+
+# IDE
+.vscode/
+.idea/
