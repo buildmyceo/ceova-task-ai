@@ -3,7 +3,7 @@ import { supabase } from './supabaseClient'
 import './App.css'
 
 function App() {
-  const BASE_URL = import.meta.env.VITE_API_URL || '/api'
+  const BASE_URL = import.meta.env.VITE_API_URL || '/_/backend'
   const [userEmail, setUserEmail] = useState(null)
   const [backendUserId, setBackendUserId] = useState(null)
   const [telegramId, setTelegramId] = useState(null)

@@ -10,21 +10,19 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const router = express.Router();
-
 /* TEST ROUTE */
-router.get('/', (req, res) => {
+app.get('/', (req, res) => {
     res.send('Server running');
 });
 
-router.get('/health-db', async (req, res) => {
+app.get('/health-db', async (req, res) => {
     const { data, error } = await supabase.from('users').select('id').limit(1);
     if (error) return res.status(500).json({ error: error.message });
     res.json({ status: 'ok', data });
 });
 
 /* ADD TASK */
-router.post('/add-task', async (req, res) => {
+app.post('/add-task', async (req, res) => {
     const { user_id, title, reminder_time } = req.body;
 
     const { data, error } = await supabase
@@ -37,7 +35,7 @@ router.post('/add-task', async (req, res) => {
 });
 
 /* GET TASKS */
-router.get('/tasks/:user_id', async (req, res) => {
+app.get('/tasks/:user_id', async (req, res) => {
     const { user_id } = req.params;
 
     const { data, error } = await supabase
@@ -51,7 +49,7 @@ router.get('/tasks/:user_id', async (req, res) => {
 });
 
 /* COMPLETE TASK */
-router.post('/complete-task', async (req, res) => {
+app.post('/complete-task', async (req, res) => {
     const { task_id } = req.body;
 
     const { data, error } = await supabase
@@ -65,7 +63,7 @@ router.post('/complete-task', async (req, res) => {
 });
 
 /* GET USER DETAILS */
-router.get('/user/:id', async (req, res) => {
+app.get('/user/:id', async (req, res) => {
     const { id } = req.params;
     const { data, error } = await supabase
         .from('users')
@@ -78,7 +76,7 @@ router.get('/user/:id', async (req, res) => {
 });
 
 /* CREATE USER (Google Auth) */
-router.post('/create-user', async (req, res) => {
+app.post('/create-user', async (req, res) => {
     try {
         const { auth_id, email } = req.body;
 
@@ -120,7 +118,7 @@ router.post('/create-user', async (req, res) => {
 });
 
 /* GENERATE CONNECT CODE */
-router.post('/generate-code', async (req, res) => {
+app.post('/generate-code', async (req, res) => {
     const { user_id } = req.body;
     const code = Math.random().toString(36).substring(2, 8).toUpperCase();
 
@@ -135,7 +133,7 @@ router.post('/generate-code', async (req, res) => {
 });
 
 /* CHAT SESSIONS */
-router.get('/chats/:user_id', async (req, res) => {
+app.get('/chats/:user_id', async (req, res) => {
     try {
         const { user_id } = req.params;
         const { data: chats, error } = await supabase
@@ -151,7 +149,7 @@ router.get('/chats/:user_id', async (req, res) => {
     }
 });
 
-router.post('/chats', async (req, res) => {
+app.post('/chats', async (req, res) => {
     try {
         const { user_id, title } = req.body;
         const { data: chat, error } = await supabase
@@ -168,7 +166,7 @@ router.post('/chats', async (req, res) => {
 });
 
 /* PRODUCTIVITY CHAT */
-router.post('/chat', async (req, res) => {
+app.post('/chat', async (req, res) => {
     try {
         const { user_id, chat_id, message } = req.body;
         if (!message) return res.status(400).json({ error: 'Message is required' });
@@ -248,7 +246,7 @@ router.post('/chat', async (req, res) => {
 });
 
 /* CHAT MESSAGES BY THREAD */
-router.get('/messages/chat/:chat_id', async (req, res) => {
+app.get('/messages/chat/:chat_id', async (req, res) => {
     try {
         const { chat_id } = req.params;
         const { data: messages, error } = await supabase
@@ -268,7 +266,7 @@ router.get('/messages/chat/:chat_id', async (req, res) => {
 });
 
 /* LEGACY USER HISTORY (Keep for Telegram or global view) */
-router.get('/messages/:user_id', async (req, res) => {
+app.get('/messages/:user_id', async (req, res) => {
     try {
         const { user_id } = req.params;
         const { data: messages, error } = await supabase
@@ -287,15 +285,9 @@ router.get('/messages/:user_id', async (req, res) => {
     }
 });
 
-/* Mount all routes under /api */
-app.use('/api', router);
-
-/* Local development only — Vercel runs serverless, no listen needed */
-if (!process.env.VERCEL) {
-    const PORT = process.env.PORT || 3000;
-    app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
-    });
-}
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
 
 export default app;
