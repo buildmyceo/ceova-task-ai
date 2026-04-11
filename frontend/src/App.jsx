@@ -135,10 +135,11 @@ function App() {
   }
 
   const handleAuthSuccess = async (user) => {
+    console.log("[Auth] handleAuthSuccess called for:", user.email);
     try {
       setUserEmail(user.email);
       setAvatarUrl(user.user_metadata?.avatar_url || null);
-      console.log("[API] Syncing user with backend:", user.email);
+      console.log("[API] Syncing user with backend...");
       
       const response = await fetch(`${BASE_URL}/create-user`, {
         method: 'POST',
@@ -148,14 +149,16 @@ function App() {
 
       const result = await response.json();
       if (result.user) {
-        console.log("[API] Backend sync successful:", result.user.id);
+        console.log("[API] Backend sync successful. User ID:", result.user.id);
         setBackendUserId(result.user.id);
         fetchUserStatus(result.user.id);
       }
     } catch (error) {
-      console.error("[Auth Success Error] Failed to sync with backend:", error);
+      console.error("[Auth Success Error] Critical failure during sync:", error);
     }
   }
+
+  console.log(`[App] Rendering view. State: loading=${loading}, user=${userEmail ? 'Logged In' : 'Guest'}`);
 
   const fetchUserStatus = async (id) => {
     try {
