@@ -1,19 +1,48 @@
-import { useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom'
+import supabase from './supabaseClient'
 
-const Home = () => {
+const Home = ({ user }) => {
   const navigate = useNavigate();
+
+  const handleGoogleLogin = async () => {
+    console.log("[Auth] Initiating Google login...");
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.origin
+      }
+    });
+    if (error) console.error("[Auth Error]", error.message);
+  };
+
   return (
     <div style={containerStyle}>
       <div style={cardStyle}>
         <h1 style={titleStyle}>Ceova Task AI</h1>
-        <p style={subtitleStyle}>Welcome to your intelligent workspace.</p>
-        <button 
-          onClick={() => navigate('/dashboard')} 
-          style={buttonStyle}
-        >
-          Go to Dashboard
-        </button>
+        {user ? (
+          <>
+            <p style={{ ...subtitleStyle, color: '#10b981', fontWeight: '600' }}>
+              Logged in as: {user.email}
+            </p>
+            <button 
+              onClick={() => navigate('/dashboard')} 
+              style={buttonStyle}
+            >
+              Go to Dashboard
+            </button>
+          </>
+        ) : (
+          <>
+            <p style={subtitleStyle}>Sign in to access your intelligent workspace.</p>
+            <button 
+              onClick={handleGoogleLogin} 
+              style={buttonStyle}
+            >
+              Sign in with Google
+            </button>
+          </>
+        )}
       </div>
     </div>
   );
@@ -38,10 +67,31 @@ const Dashboard = () => {
 };
 
 function App() {
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    // 1. Initial session check
+    const checkSession = async () => {
+      const { data } = await supabase.auth.getSession();
+      setUser(data.session?.user ?? null);
+    };
+    checkSession();
+
+    // 2. Auth state listener
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      console.log("[Auth Event]", event);
+      setUser(session?.user ?? null);
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
+
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Home user={user} />} />
         <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
     </BrowserRouter>
