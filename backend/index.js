@@ -1,13 +1,9 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import supabase from './supabaseClient.js';
+import supabase from '../shared/supabaseClient.js';
 
 dotenv.config();
-
-import './bot.js';
-import './scheduler.js';
-
 
 const app = express();
 app.use(cors());
@@ -135,7 +131,7 @@ app.post('/generate-code', async (req, res) => {
     res.json({ code });
 });
 
-import { askAI, detectIntent } from './aiUtils.js';
+import { askAI, detectIntent } from '../shared/aiUtils.js';
 
 /* CHAT SESSIONS */
 app.get('/chats/:user_id', async (req, res) => {
@@ -290,6 +286,10 @@ app.get('/messages/:user_id', async (req, res) => {
     }
 });
 
-app.listen(process.env.PORT, () => {
-    console.log(`Server running on port ${process.env.PORT}`);
-});
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+    app.listen(process.env.PORT || 3000, () => {
+        console.log(`Server running on port ${process.env.PORT || 3000}`);
+    });
+}
+
+export default app;

@@ -1,5 +1,5 @@
 import cron from 'node-cron';
-import supabase from './supabaseClient.js';
+import supabase from '../shared/supabaseClient.js';
 import bot from './bot.js';
 
 /* SCHEDULER LOGIC - RUNS EVERY MINUTE */

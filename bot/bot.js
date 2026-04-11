@@ -1,7 +1,7 @@
 import TelegramBot from 'node-telegram-bot-api';
-import supabase from './supabaseClient.js';
+import supabase from '../shared/supabaseClient.js';
 import dotenv from 'dotenv';
-import { askAI, detectIntent } from './aiUtils.js';
+import { askAI, detectIntent } from '../shared/aiUtils.js';
 
 dotenv.config();
 

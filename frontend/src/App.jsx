@@ -3,6 +3,7 @@ import { supabase } from './supabaseClient'
 import './App.css'
 
 function App() {
+  const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
   const [userEmail, setUserEmail] = useState(null)
   const [backendUserId, setBackendUserId] = useState(null)
   const [telegramId, setTelegramId] = useState(null)
@@ -61,7 +62,7 @@ function App() {
 
       if (user) {
         setUserEmail(user.email)
-        const response = await fetch('http://localhost:3000/create-user', {
+        const response = await fetch(`${BASE_URL}/create-user`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ auth_id: user.id, email: user.email }),
@@ -81,7 +82,7 @@ function App() {
 
   const fetchUserStatus = async (id) => {
     try {
-      const response = await fetch(`http://localhost:3000/user/${id}`)
+      const response = await fetch(`${BASE_URL}/user/${id}`)
       const data = await response.json()
       if (data.telegram_id) setTelegramId(data.telegram_id)
     } catch (error) {
@@ -91,7 +92,7 @@ function App() {
 
   const fetchTasks = async () => {
     try {
-      const response = await fetch(`http://localhost:3000/tasks/${backendUserId}`)
+      const response = await fetch(`${BASE_URL}/tasks/${backendUserId}`)
       const result = await response.json()
       if (result.data) setTasks(result.data)
     } catch (error) {
@@ -101,7 +102,7 @@ function App() {
 
   const fetchUserChats = async () => {
     try {
-      const response = await fetch(`http://localhost:3000/chats/${backendUserId}`)
+      const response = await fetch(`${BASE_URL}/chats/${backendUserId}`)
       const data = await response.json()
       if (data.chats) {
         setChats(data.chats)
@@ -116,7 +117,7 @@ function App() {
 
   const fetchThreadHistory = async (chatId) => {
     try {
-      const response = await fetch(`http://localhost:3000/messages/chat/${chatId}`)
+      const response = await fetch(`${BASE_URL}/messages/chat/${chatId}`)
       const data = await response.json()
       if (data.messages) {
         setChatHistory(data.messages)
@@ -128,7 +129,7 @@ function App() {
 
   const handleNewChat = async () => {
     try {
-      const response = await fetch('http://localhost:3000/chats', {
+      const response = await fetch(`${BASE_URL}/chats`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ user_id: backendUserId, title: 'New Chat' }),
@@ -147,7 +148,7 @@ function App() {
 
   const handleCompleteTask = async (taskId) => {
     try {
-      await fetch('http://localhost:3000/complete-task', {
+      await fetch(`${BASE_URL}/complete-task`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ task_id: taskId }),
@@ -175,7 +176,7 @@ function App() {
 
       setChatHistory(prev => [...prev, { role: 'user', content: input }])
 
-      const response = await fetch('http://localhost:3000/chat', {
+      const response = await fetch(`${BASE_URL}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
@@ -200,7 +201,7 @@ function App() {
 
   const generateCode = async () => {
     try {
-      const response = await fetch('http://localhost:3000/generate-code', {
+      const response = await fetch(`${BASE_URL}/generate-code`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ user_id: backendUserId }),
