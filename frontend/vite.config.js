@@ -13,12 +13,10 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/_/backend': {
+      '/api': {
         target: 'http://localhost:3000',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/_\/backend/, ''),
       }
     }
   },
-  root: './',
 })
