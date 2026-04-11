@@ -64,9 +64,42 @@ function App() {
   const chatEndRef = useRef(null)
 
   useEffect(() => {
-    console.log("[App] Mount: Checking user session");
-    checkUser()
+    console.log("[App] Mount: Setting up auth listener");
+    
+    // 1. Check initial session
+    checkUser();
+
+    // 2. Listen for auth changes (Login, Logout, Session Refresh)
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
+      console.log(`[Auth Event] ${_event}`);
+      if (session?.user) {
+        handleAuthSuccess(session.user);
+      } else {
+        setUserEmail(null);
+        setBackendUserId(null);
+      }
+    });
+
+    return () => subscription.unsubscribe();
   }, [])
+
+  const checkUser = async () => {
+    try {
+      setLoading(true);
+      console.log("[Auth] Checking existing session...");
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error) throw error;
+      
+      if (session?.user) {
+        console.log("[Auth] Session found on mount");
+        await handleAuthSuccess(session.user);
+      }
+    } catch (err) {
+      console.error("[Auth Error] Initial check failed:", err);
+    } finally {
+      setLoading(false);
+    }
+  }
 
   useEffect(() => {
     if (backendUserId) {
@@ -94,37 +127,25 @@ function App() {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const checkUser = async () => {
+  const handleAuthSuccess = async (user) => {
     try {
-      console.log("[Auth] Getting session...");
-      const { data, error: sessionError } = await supabase.auth.getSession()
+      setUserEmail(user.email);
+      console.log("[API] Syncing user with backend:", user.email);
       
-      if (sessionError) throw sessionError;
-      
-      const user = data.session?.user
-      if (user) {
-        console.log("[Auth] User found:", user.email);
-        setUserEmail(user.email)
-        
-        console.log("[API] Registering/fetching user on backend...");
-        const response = await fetch(`${BASE_URL}/create-user`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ auth_id: user.id, email: user.email }),
-        }).catch(err => { throw new Error(`Backend unreachable: ${err.message}`) });
+      const response = await fetch(`${BASE_URL}/create-user`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ auth_id: user.id, email: user.email }),
+      }).catch(err => { throw new Error(`Backend unreachable: ${err.message}`) });
 
-        const result = await response.json()
-        if (result.user) {
-          setBackendUserId(result.user.id)
-          fetchUserStatus(result.user.id)
-        }
-      } else {
-        console.log("[Auth] No active session");
+      const result = await response.json();
+      if (result.user) {
+        console.log("[API] Backend sync successful:", result.user.id);
+        setBackendUserId(result.user.id);
+        fetchUserStatus(result.user.id);
       }
     } catch (error) {
-      console.error('[Auth Critical Error]', error)
-    } finally {
-      setLoading(false)
+      console.error("[Auth Success Error] Failed to sync with backend:", error);
     }
   }
 
