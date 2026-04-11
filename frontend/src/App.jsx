@@ -41,6 +41,7 @@ function App() {
   
   const BASE_URL = import.meta.env.VITE_API_URL || '/api'
   const [userEmail, setUserEmail] = useState(null)
+  const [avatarUrl, setAvatarUrl] = useState(null)
   const [backendUserId, setBackendUserId] = useState(null)
   const [telegramId, setTelegramId] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -130,6 +131,7 @@ function App() {
   const handleAuthSuccess = async (user) => {
     try {
       setUserEmail(user.email);
+      setAvatarUrl(user.user_metadata?.avatar_url || null);
       console.log("[API] Syncing user with backend:", user.email);
       
       const response = await fetch(`${BASE_URL}/create-user`, {
@@ -419,26 +421,31 @@ function App() {
         <div className="sidebar-footer">
           <div className="status-indicator">
             <div className={`dot ${telegramId ? 'active' : 'inactive'}`}></div>
-            <span>Telegram {telegramId ? 'Sync Active' : 'Offline'}</span>
-            {!telegramId && <span className="status-link" onClick={generateCode}>Link Bot</span>}
-          </div>
-          <div className="user-profile">
-             <div className="user-email">{userEmail}</div>
-             <button className="btn-logout" onClick={logout}>Sign out</button>
+            <span>Telegram {telegramId ? 'Sync' : 'Offline'}</span>
+            {!telegramId && <span className="status-link" onClick={generateCode}>Link</span>}
           </div>
         </div>
       </aside>
 
       <main className="chat-section">
         
-        <header className="mobile-header">
-           <button className="menu-toggle" onClick={() => setIsSidebarOpen(true)}>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-           </button>
-           <h2 className="mobile-title">Ceova</h2>
-           <button className="menu-toggle" onClick={handleNewChat}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-           </button>
+        <header className="top-bar">
+          <div className="top-bar-left">
+            <button className="menu-toggle" onClick={() => setIsSidebarOpen(true)}>
+               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <h2 className="dashboard-title">Dashboard</h2>
+          </div>
+          
+          <div className="top-bar-right">
+            <div className="user-info-pill">
+              <img src={avatarUrl || `https://ui-avatars.com/api/?name=${userEmail}&background=6366f1&color=fff`} alt="user" className="user-avatar" />
+              <span className="user-email-text">{userEmail}</span>
+            </div>
+            <button className="btn-logout-icon" onClick={logout} title="Sign out">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            </button>
+          </div>
         </header>
 
         <div className="messages-area">
