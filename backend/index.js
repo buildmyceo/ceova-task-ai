@@ -9,19 +9,21 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+const router = express.Router();
+
 /* TEST ROUTE */
-app.get('/', (req, res) => {
+router.get('/', (req, res) => {
     res.send('Server running');
 });
 
-app.get('/health-db', async (req, res) => {
+router.get('/health-db', async (req, res) => {
     const { data, error } = await supabase.from('users').select('id').limit(1);
     if (error) return res.status(500).json({ error: error.message });
     res.json({ status: 'ok', data });
 });
 
 /* ADD TASK */
-app.post('/add-task', async (req, res) => {
+router.post('/add-task', async (req, res) => {
     const { user_id, title, reminder_time } = req.body;
 
     const { data, error } = await supabase
@@ -34,7 +36,7 @@ app.post('/add-task', async (req, res) => {
 });
 
 /* GET TASKS */
-app.get('/tasks/:user_id', async (req, res) => {
+router.get('/tasks/:user_id', async (req, res) => {
     const { user_id } = req.params;
 
     const { data, error } = await supabase
@@ -48,7 +50,7 @@ app.get('/tasks/:user_id', async (req, res) => {
 });
 
 /* COMPLETE TASK */
-app.post('/complete-task', async (req, res) => {
+router.post('/complete-task', async (req, res) => {
     const { task_id } = req.body;
 
     const { data, error } = await supabase
@@ -62,7 +64,7 @@ app.post('/complete-task', async (req, res) => {
 });
 
 /* GET USER DETAILS */
-app.get('/user/:id', async (req, res) => {
+router.get('/user/:id', async (req, res) => {
     const { id } = req.params;
     const { data, error } = await supabase
         .from('users')
@@ -75,7 +77,7 @@ app.get('/user/:id', async (req, res) => {
 });
 
 /* CREATE USER (Google Auth) */
-app.post('/create-user', async (req, res) => {
+router.post('/create-user', async (req, res) => {
     try {
         const { auth_id, email } = req.body;
 
@@ -117,7 +119,7 @@ app.post('/create-user', async (req, res) => {
 });
 
 /* GENERATE CONNECT CODE */
-app.post('/generate-code', async (req, res) => {
+router.post('/generate-code', async (req, res) => {
     const { user_id } = req.body;
     const code = Math.random().toString(36).substring(2, 8).toUpperCase();
 
@@ -134,7 +136,7 @@ app.post('/generate-code', async (req, res) => {
 import { askAI, detectIntent } from '../shared/aiUtils.js';
 
 /* CHAT SESSIONS */
-app.get('/chats/:user_id', async (req, res) => {
+router.get('/chats/:user_id', async (req, res) => {
     try {
         const { user_id } = req.params;
         const { data: chats, error } = await supabase
@@ -150,7 +152,7 @@ app.get('/chats/:user_id', async (req, res) => {
     }
 });
 
-app.post('/chats', async (req, res) => {
+router.post('/chats', async (req, res) => {
     try {
         const { user_id, title } = req.body;
         const { data: chat, error } = await supabase
@@ -167,7 +169,7 @@ app.post('/chats', async (req, res) => {
 });
 
 /* PRODUCTIVITY CHAT */
-app.post('/chat', async (req, res) => {
+router.post('/chat', async (req, res) => {
     try {
         const { user_id, chat_id, message } = req.body;
         if (!message) return res.status(400).json({ error: 'Message is required' });
@@ -247,7 +249,7 @@ app.post('/chat', async (req, res) => {
 });
 
 /* CHAT MESSAGES BY THREAD */
-app.get('/messages/chat/:chat_id', async (req, res) => {
+router.get('/messages/chat/:chat_id', async (req, res) => {
     try {
         const { chat_id } = req.params;
         const { data: messages, error } = await supabase
@@ -267,7 +269,7 @@ app.get('/messages/chat/:chat_id', async (req, res) => {
 });
 
 /* LEGACY USER HISTORY (Keep for Telegram or global view) */
-app.get('/messages/:user_id', async (req, res) => {
+router.get('/messages/:user_id', async (req, res) => {
     try {
         const { user_id } = req.params;
         const { data: messages, error } = await supabase
@@ -285,6 +287,8 @@ app.get('/messages/:user_id', async (req, res) => {
         res.status(500).json({ error: 'Failed to fetch history' });
     }
 });
+
+app.use('/api', router);
 
 if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
     app.listen(process.env.PORT || 3000, () => {
