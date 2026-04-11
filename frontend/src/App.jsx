@@ -1,37 +1,18 @@
-import { useEffect } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom'
 import { supabase } from './supabaseClient'
 
-const Home = () => {
-  useEffect(() => {
-    let subscription;
-    try {
-      const { data } = supabase.auth.onAuthStateChange((event, session) => {
-        console.log("[Auth Event]", event);
-        if (session?.user) {
-          console.log("[Auth Success] User detected, redirecting...");
-          window.location.href = "/dashboard";
-        }
-      });
-      subscription = data.subscription;
-    } catch (err) {
-      console.error("[Auth Listener Error]", err);
-    }
-    return () => {
-      subscription?.unsubscribe();
-    };
-  }, []);
+function Home() {
+  const navigate = useNavigate();
 
   const handleLogin = async () => {
-    console.log("[Auth] Initiating login...");
+    console.log("[Auth] Initiating login flow...");
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
+      await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
           redirectTo: window.location.origin
         }
       });
-      if (error) console.error("[Auth Provider Error]", error.message);
     } catch (err) {
       console.error("[Login Crash]", err);
     }
@@ -41,31 +22,47 @@ const Home = () => {
     <div style={containerStyle}>
       <div style={cardStyle}>
         <h1 style={titleStyle}>Ceova AI</h1>
-        <p style={subtitleStyle}>Safe Auth Baseline</p>
-        <button 
-          onClick={handleLogin} 
-          style={buttonStyle}
-        >
+        <p style={subtitleStyle}>Stability First Workspace</p>
+        <button onClick={handleLogin} style={buttonStyle}>
           Login with Google
         </button>
+        <div style={{ marginTop: '20px' }}>
+          <button 
+            onClick={() => navigate('/dashboard')} 
+            style={{ ...buttonStyle, background: 'rgba(255,255,255,0.05)', border: '1px solid #333', color: '#94a3b8' }}
+          >
+            Visit Dashboard (Static)
+          </button>
+        </div>
       </div>
     </div>
   );
-};
+}
 
-const Dashboard = () => {
+function Dashboard() {
+  const navigate = useNavigate();
   return (
     <div style={containerStyle}>
       <div style={cardStyle}>
         <h1 style={titleStyle}>Dashboard</h1>
-        <p style={{ ...subtitleStyle, color: '#10b981' }}>User logged in successfully</p>
-        <a href="/" style={{ color: '#6366f1', textDecoration: 'none', fontSize: '0.9rem' }}>← Logout / Back</a>
+        <p style={{ ...subtitleStyle, color: '#10b981' }}>Static View Active</p>
+        <button 
+          onClick={() => navigate('/')} 
+          style={{ ...buttonStyle, background: 'rgba(255,255,255,0.05)', border: '1px solid #333', color: '#94a3b8' }}
+        >
+          Back to Home
+        </button>
       </div>
     </div>
   );
-};
+}
 
 function App() {
+  // Safety check for absolute isolation
+  if (typeof window === "undefined") {
+    return <h1 style={{ color: 'white', textAlign: 'center', marginTop: '50px' }}>Loading...</h1>;
+  }
+
   return (
     <BrowserRouter>
       <Routes>
@@ -76,7 +73,7 @@ function App() {
   );
 }
 
-// Minimal Premium Styles
+// Minimal Premium Tokens
 const containerStyle = {
   minHeight: "100vh",
   background: "#0f172a",

@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
+import AuthProvider from './AuthProvider.jsx'
 import './index.css'
 
 console.log("[Main] React app starting initialization...");
@@ -12,11 +13,12 @@ try {
   }
 
   const root = ReactDOM.createRoot(rootElement);
-  console.log("[Main] Portaling into root...");
   
   root.render(
     <React.StrictMode>
-      <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </React.StrictMode>
   );
   
