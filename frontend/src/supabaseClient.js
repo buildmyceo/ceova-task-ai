@@ -9,4 +9,11 @@ if (!supabaseUrl || !supabaseAnonKey) {
 
 export const supabase = (supabaseUrl && supabaseAnonKey) 
   ? createClient(supabaseUrl, supabaseAnonKey)
-  : { auth: { getSession: async () => ({ data: { session: null }, error: new Error('Supabase not configured') }) } };
+  : { 
+      auth: { 
+        getSession: async () => ({ data: { session: null }, error: new Error('Supabase not configured') }),
+        onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
+        signInWithOAuth: async () => { console.error('Supabase not configured'); return { error: new Error('Supabase not configured') } },
+        signOut: async () => { console.error('Supabase not configured'); return { error: null } }
+      } 
+    };
