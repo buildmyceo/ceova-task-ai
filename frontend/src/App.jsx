@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, Component } from 'react'
-import { supabase } from './supabaseClient'
+import supabase from './supabaseClient'
 import './App.css'
 
 // --- ERROR BOUNDARY COMPONENT ---
@@ -67,40 +67,46 @@ function App() {
   useEffect(() => {
     console.log("[App] Mount: Setting up auth listener");
     
-    // 1. Check initial session
-    checkUser();
+    // Safety check
+    if (!supabase || !supabase.auth) {
+      console.error("[Supabase Error] Auth client is undefined. Check configuration.");
+      setLoading(false);
+      return;
+    }
 
-    // 2. Listen for auth changes (Login, Logout, Session Refresh)
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
-      console.log(`[Auth Event] ${_event}`);
-      if (session?.user) {
-        handleAuthSuccess(session.user);
+    const getSession = async () => {
+      try {
+        console.log("[Auth] Getting session...");
+        const { data } = await supabase.auth.getSession()
+        const user = data.session?.user ?? null;
+        if (user) {
+          await handleAuthSuccess(user);
+        }
+      } catch (err) {
+        console.error("[Auth Error] getSession failed:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    getSession();
+
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+      console.log(`[Auth Event] ${event}`);
+      const user = session?.user ?? null;
+      if (user) {
+        handleAuthSuccess(user);
       } else {
         setUserEmail(null);
+        setAvatarUrl(null);
         setBackendUserId(null);
       }
     });
 
-    return () => subscription.unsubscribe();
-  }, [])
-
-  const checkUser = async () => {
-    try {
-      setLoading(true);
-      console.log("[Auth] Checking existing session...");
-      const { data: { session }, error } = await supabase.auth.getSession();
-      if (error) throw error;
-      
-      if (session?.user) {
-        console.log("[Auth] Session found on mount");
-        await handleAuthSuccess(session.user);
-      }
-    } catch (err) {
-      console.error("[Auth Error] Initial check failed:", err);
-    } finally {
-      setLoading(false);
+    return () => {
+      listener.subscription.unsubscribe()
     }
-  }
+  }, [])
 
   useEffect(() => {
     if (backendUserId) {
