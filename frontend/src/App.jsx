@@ -1,8 +1,44 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, Component } from 'react'
 import { supabase } from './supabaseClient'
 import './App.css'
 
+// --- ERROR BOUNDARY COMPONENT ---
+class ErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, error: null };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(error, errorInfo) {
+    console.error("Critical UI Error:", error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="loader-container" style={{ background: '#0a0a0c', color: '#fff', textAlign: 'center', padding: '20px' }}>
+          <h2 style={{ marginBottom: '10px' }}>Something went wrong.</h2>
+          <p style={{ color: '#9494a4', marginBottom: '20px' }}>{this.state.error?.message || 'An unexpected error occurred.'}</p>
+          <button 
+            onClick={() => window.location.reload()} 
+            style={{ padding: '10px 20px', background: '#6366f1', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer' }}
+          >
+            Reload App
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 function App() {
+  console.log("[App] Component initialized");
+  
   const BASE_URL = import.meta.env.VITE_API_URL || '/api'
   const [userEmail, setUserEmail] = useState(null)
   const [backendUserId, setBackendUserId] = useState(null)
@@ -12,7 +48,7 @@ function App() {
 
   // Sidebar task state
   const [tasks, setTasks] = useState([])
-  const [selectedCategory, setSelectedCategory] = useState('pending') // pending, today, done
+  const [selectedCategory, setSelectedCategory] = useState('pending')
 
   // Multi-Session State
   const [chats, setChats] = useState([])
@@ -28,11 +64,13 @@ function App() {
   const chatEndRef = useRef(null)
 
   useEffect(() => {
+    console.log("[App] Mount: Checking user session");
     checkUser()
   }, [])
 
   useEffect(() => {
     if (backendUserId) {
+      console.log("[App] User ID detected:", backendUserId);
       fetchTasks()
       fetchUserChats()
     }
@@ -40,8 +78,9 @@ function App() {
 
   useEffect(() => {
     if (currentChatId) {
+      console.log("[App] Current Chat selected:", currentChatId);
       fetchThreadHistory(currentChatId)
-      setIsSidebarOpen(false) // Auto-close on mobile when selecting chat
+      setIsSidebarOpen(false)
     } else {
       setChatHistory([])
     }
@@ -57,24 +96,33 @@ function App() {
 
   const checkUser = async () => {
     try {
-      const { data } = await supabase.auth.getSession()
+      console.log("[Auth] Getting session...");
+      const { data, error: sessionError } = await supabase.auth.getSession()
+      
+      if (sessionError) throw sessionError;
+      
       const user = data.session?.user
-
       if (user) {
+        console.log("[Auth] User found:", user.email);
         setUserEmail(user.email)
+        
+        console.log("[API] Registering/fetching user on backend...");
         const response = await fetch(`${BASE_URL}/create-user`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ auth_id: user.id, email: user.email }),
-        })
+        }).catch(err => { throw new Error(`Backend unreachable: ${err.message}`) });
+
         const result = await response.json()
         if (result.user) {
           setBackendUserId(result.user.id)
           fetchUserStatus(result.user.id)
         }
+      } else {
+        console.log("[Auth] No active session");
       }
     } catch (error) {
-      console.error('Auth error:', error)
+      console.error('[Auth Critical Error]', error)
     } finally {
       setLoading(false)
     }
@@ -84,9 +132,10 @@ function App() {
     try {
       const response = await fetch(`${BASE_URL}/user/${id}`)
       const data = await response.json()
+      console.log("[API] User Status fetched:", !!data.telegram_id);
       if (data.telegram_id) setTelegramId(data.telegram_id)
     } catch (error) {
-      console.error('Error fetching user status:', error)
+      console.error('[API Error] User status fetch failed:', error)
     }
   }
 
@@ -94,9 +143,10 @@ function App() {
     try {
       const response = await fetch(`${BASE_URL}/tasks/${backendUserId}`)
       const result = await response.json()
+      console.log("[API] Tasks fetched:", result.data?.length || 0);
       if (result.data) setTasks(result.data)
     } catch (error) {
-      console.error('Error fetching tasks:', error)
+      console.error('[API Error] Task fetch failed:', error)
     }
   }
 
@@ -104,6 +154,7 @@ function App() {
     try {
       const response = await fetch(`${BASE_URL}/chats/${backendUserId}`)
       const data = await response.json()
+      console.log("[API] Chats fetched:", data.chats?.length || 0);
       if (data.chats) {
         setChats(data.chats)
         if (data.chats.length > 0 && !currentChatId) {
@@ -111,7 +162,7 @@ function App() {
         }
       }
     } catch (error) {
-      console.error('Error fetching chats:', error)
+      console.error('[API Error] Chats fetch failed:', error)
     }
   }
 
@@ -119,16 +170,18 @@ function App() {
     try {
       const response = await fetch(`${BASE_URL}/messages/chat/${chatId}`)
       const data = await response.json()
+      console.log("[API] History fetched for chat:", chatId);
       if (data.messages) {
         setChatHistory(data.messages)
       }
     } catch (error) {
-      console.error('Error fetching thread history:', error)
+      console.error('[API Error] thread history fetch failed:', error)
     }
   }
 
   const handleNewChat = async () => {
     try {
+      console.log("[API] Creating new chat session...");
       const response = await fetch(`${BASE_URL}/chats`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -141,7 +194,7 @@ function App() {
         return data.chat.id
       }
     } catch (error) {
-      console.error('Error creating chat:', error)
+      console.error('[API Error] New chat creation failed:', error)
     }
     return null
   }
@@ -155,7 +208,7 @@ function App() {
       })
       fetchTasks()
     } catch (error) {
-      console.error('Error completing task:', error)
+      console.error('[API Error] Task completion failed:', error)
     }
   }
 
@@ -176,6 +229,7 @@ function App() {
 
       setChatHistory(prev => [...prev, { role: 'user', content: input }])
 
+      console.log("[API] Sending message to AI...");
       const response = await fetch(`${BASE_URL}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -187,12 +241,16 @@ function App() {
       })
 
       const data = await response.json()
+      console.log("[API] AI response received");
       if (data.reply) {
         setChatHistory(prev => [...prev, { role: 'ai', content: data.reply }])
         if (data.intent === 'add_task' || data.intent === 'get_tasks') fetchTasks()
         fetchUserChats()
+      } else {
+        throw new Error(data.error || 'Empty reply from AI')
       }
     } catch (error) {
+      console.error('[API Chat Error]', error);
       setChatHistory(prev => [...prev, { role: 'ai', content: `Error: ${error.message}` }])
     } finally {
       setIsThinking(false)
@@ -201,6 +259,7 @@ function App() {
 
   const generateCode = async () => {
     try {
+      console.log("[API] Generating Telegram connect code...");
       const response = await fetch(`${BASE_URL}/generate-code`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -212,24 +271,32 @@ function App() {
         window.open(`https://t.me/ceova_bot?start=${data.code}`, '_blank')
       }
     } catch (error) {
-      console.error('Error generating code:', error)
+      console.error('[API Error] Code generation failed:', error)
     }
   }
 
   const login = async () => {
-    await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: window.location.origin }
-    })
+    try {
+      await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin }
+      })
+    } catch (err) {
+      console.error("[Auth] Login failed:", err);
+    }
   }
 
   const logout = async () => {
-    await supabase.auth.signOut()
-    setUserEmail(null)
-    setBackendUserId(null)
-    setChats([])
-    setCurrentChatId(null)
-    setChatHistory([])
+    try {
+      await supabase.auth.signOut()
+      setUserEmail(null)
+      setBackendUserId(null)
+      setChats([])
+      setCurrentChatId(null)
+      setChatHistory([])
+    } catch (err) {
+      console.error("[Auth] Logout failed:", err);
+    }
   }
 
   if (loading) {
@@ -408,4 +475,11 @@ function App() {
   )
 }
 
-export default App
+// Export wrapped with ErrorBoundary
+export default function SafeApp() {
+  return (
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
+  )
+}
