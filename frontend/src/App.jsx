@@ -2,44 +2,42 @@ import { useEffect } from 'react'
 
 function App() {
   useEffect(() => {
-    console.log("[App Debug] Barebones App component mounted.");
+    console.log("[App] UI Baseline Loaded");
   }, []);
 
-  console.log("[App Debug] Rendering barebones view...");
-
   return (
-    <div style={{ 
-      height: '100vh', 
-      width: '100vw', 
-      background: '#0a0a0c', 
-      display: 'flex', 
-      flexDirection: 'column',
-      alignItems: 'center', 
-      justifyContent: 'center',
-      color: 'white',
-      fontFamily: 'sans-serif'
+    <div style={{
+      height: "100vh",
+      background: "#0f172a",
+      color: "white",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      fontFamily: "sans-serif"
     }}>
-      <h1 style={{ fontSize: '3rem', marginBottom: '1rem' }}>Working</h1>
-      <p style={{ color: '#6366f1' }}>React is rendering successfully.</p>
-      <div style={{ marginTop: '20px', padding: '10px', border: '1px solid #333', borderRadius: '8px' }}>
-        Check the console (F12) for logs.
+      <div style={{
+        padding: "40px",
+        borderRadius: "24px",
+        background: "#1e293b",
+        boxShadow: "0 10px 50px rgba(0,0,0,0.6)",
+        textAlign: "center",
+        border: "1px solid rgba(255,255,255,0.05)"
+      }}>
+        <h1 style={{ fontSize: "2.5rem", marginBottom: "16px", fontWeight: "800" }}>Ceova Task AI</h1>
+        <p style={{ color: "#94a3b8", fontSize: "1.1rem" }}>UI Loaded Successfully</p>
+        <div style={{ 
+          marginTop: "24px", 
+          padding: "12px", 
+          background: "rgba(99, 102, 241, 0.1)", 
+          borderRadius: "12px", 
+          color: "#818cf8",
+          fontSize: "0.9rem"
+        }}>
+          Dependency-free baseline active
+        </div>
       </div>
     </div>
-  )
+  );
 }
 
 export default App;
-
-/* --- PREVIOUS LOGIC PRESERVED BELOW (Commented out for debugging) ---
-import { useState, useRef, Component } from 'react'
-import supabase from './supabaseClient'
-import './App.css'
-
-class ErrorBoundary extends Component {
-  ... 
-}
-
-function AppOriginal() {
-  ...
-}
-*/
